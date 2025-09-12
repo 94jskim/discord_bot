@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  discord-bot:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: discord-q-bot:rocky
+    container_name: discord-q-bot
+    restart: unless-stopped
+    pid: host
+    volumes:
+      - ../config/config.yaml:/app/config.yaml:ro
+      - q_cli_data:/home/botuser/.q  # Persist Q CLI configuration
+    environment:
+      - NODE_ENV=production
+      # AWS credentials for Q CLI
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-}
+      - AWS_SESSION_TOKEN=${AWS_SESSION_TOKEN:-}
+      - AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION:-us-east-1}
+      - AWS_PROFILE=${AWS_PROFILE:-default}
+      # Q CLI specific environment variables
+      - Q_CLI_CONFIG_DIR=/home/botuser/.q
+      - Q_CLI_CACHE_DIR=/home/botuser/.q/cache
+      # Q CLI authentication method
+      - Q_CLI_AUTH_METHOD=${Q_CLI_AUTH_METHOD:-env}
+    healthcheck:
+      test: ["CMD", "node", "-e", "process.exit(0)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  q_cli_data:
+    driver: local

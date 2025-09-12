@@ -1,0 +1,18 @@
+{
+  "name": "discord-q-bot",
+  "version": "1.0.0",
+  "description": "Discord bot with Amazon Q CLI integration",
+  "main": "src/bot.js",
+  "scripts": {
+    "start": "node src/bot.js",
+    "dev": "nodemon src/bot.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.14.1",
+    "forever": "^4.0.3",
+    "yaml": "^2.3.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

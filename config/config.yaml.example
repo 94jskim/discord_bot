@@ -1,0 +1,39 @@
+bot:
+  token: "YOUR_DISCORD_BOT_TOKEN_HERE"
+  prefix: "/"
+  
+qcli:
+  max_response_length: 1900
+  context: |
+    You are a helpful AI assistant. Please provide clear and concise answers.
+    Answer in Korean unless specifically asked to use another language.
+  
+  # Session management
+  session:
+    enabled: true
+    max_duration: 3600000  # 1 hour in milliseconds
+    max_messages_per_session: 20
+    max_memory_per_user: 1048576  # 1MB in bytes
+    cleanup_interval: 300000  # 5 minutes in milliseconds
+  
+  # Authentication settings
+  auth:
+    method: "builder_id"  # "env" or "builder_id"
+    use_env_credentials: false
+    profile: "default"
+  
+  # Restricted keywords for security
+  restricted_keywords:
+    - "aws configure"
+    - "aws iam"
+    - "delete"
+    - "terminate"
+    - "destroy"
+
+security:
+  # Channel and user restrictions
+  allowed_channels: []  # Empty array allows all channels
+  allowed_users: []     # Empty array allows all users
+  
+  # Security settings
+  remove_aws_credentials: true
